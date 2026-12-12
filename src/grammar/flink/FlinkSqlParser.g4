@@ -44,15 +44,18 @@ ddlStatement
     | createView
     | createFunction
     | createCatalog
+    | createModel
     | alterTable
     | alterView
     | alterDatabase
     | alterFunction
+    | alterModel
     | dropCatalog
     | dropTable
     | dropDatabase
     | dropView
     | dropFunction
+    | dropModel
     ;
 
 dmlStatement
@@ -62,7 +65,7 @@ dmlStatement
 
 // some statement
 describeStatement
-    : (KW_DESCRIBE | KW_DESC) tablePath
+    : (KW_DESCRIBE | KW_DESC) (KW_MODEL KW_EXTENDED? modelPath | tablePath)
     ;
 
 explainStatement
@@ -97,8 +100,9 @@ showStatement
     : KW_SHOW (KW_CATALOGS | KW_DATABASES | KW_VIEWS | KW_JARS)
     | KW_SHOW KW_CURRENT (KW_CATALOG | KW_DATABASE)
     | KW_SHOW KW_TABLES (( KW_FROM | KW_IN) databasePath)? likePredicate?
+    | KW_SHOW KW_MODELS ((KW_FROM | KW_IN) databasePath)? (KW_NOT? KW_LIKE STRING_LITERAL)?
     | KW_SHOW KW_COLUMNS ( KW_FROM | KW_IN) (viewPath | tablePath) likePredicate?
-    | KW_SHOW KW_CREATE (KW_TABLE tablePath | KW_VIEW viewPath)
+    | KW_SHOW KW_CREATE (KW_TABLE tablePath | KW_VIEW viewPath | KW_MODEL modelPath)
     | KW_SHOW KW_USER? KW_FUNCTIONS
     | KW_SHOW KW_FULL? KW_MODULES
     ;
@@ -326,6 +330,29 @@ usingClause
     : KW_USING KW_JAR STRING_LITERAL (COMMA KW_JAR STRING_LITERAL)*
     ;
 
+createModel
+    : KW_CREATE KW_TEMPORARY? KW_MODEL ifNotExists? modelPath (
+        KW_INPUT modelColumnList KW_OUTPUT modelColumnList modelOptions
+        | modelOptions (KW_AS queryStatement)?
+    )
+    ;
+
+modelColumnList
+    : LR_BRACKET physicalColumnDefinition (COMMA physicalColumnDefinition)* RR_BRACKET
+    ;
+
+modelOptions
+    : (KW_COMMENT STRING_LITERAL)? KW_WITH modelPropertyList
+    ;
+
+modelPropertyList
+    : LR_BRACKET modelProperty (COMMA modelProperty)* RR_BRACKET
+    ;
+
+modelProperty
+    : STRING_LITERAL EQUAL_SYMBOL STRING_LITERAL
+    ;
+
 // Alter statements
 // Just for simple alter table statements,
 // it only includes rename, set key, add constraint, drop constraint, add unique
@@ -374,6 +401,14 @@ alterFunction
     )? // TODO
     ;
 
+alterModel
+    : KW_ALTER KW_MODEL ifExists? modelPath (
+        KW_RENAME KW_TO modelPath
+        | KW_SET modelPropertyList
+        | KW_RESET LR_BRACKET STRING_LITERAL (COMMA STRING_LITERAL)* RR_BRACKET
+    )
+    ;
+
 // Drop statements
 
 dropCatalog
@@ -394,6 +429,10 @@ dropView
 
 dropFunction
     : KW_DROP (KW_TEMPORARY | KW_TEMPORARY KW_SYSTEM)? KW_FUNCTION ifExists? functionName
+    ;
+
+dropModel
+    : KW_DROP KW_TEMPORARY? KW_MODEL ifExists? modelPath
     ;
 
 // Insert statements
@@ -531,7 +570,35 @@ tablePrimary
     ;
 
 atomFunctionTable
-    : KW_LATERAL KW_TABLE LR_BRACKET functionCallExpression RR_BRACKET
+    : KW_LATERAL KW_TABLE LR_BRACKET (
+        modelTableFunction
+        // 防止参数不完整的 ML_PREDICT 回退到普通函数规则
+        | {this.tokenStream.LA(1) !== FlinkSqlParser.KW_ML_PREDICT}? functionCallExpression
+    ) RR_BRACKET
+    | KW_TABLE LR_BRACKET modelTableFunction RR_BRACKET
+    | modelTableFunction
+    ;
+
+modelTableFunction
+    : uid LR_BRACKET modelInput COMMA modelReference (COMMA modelArguments (COMMA modelConfig)?)? RR_BRACKET
+    ;
+
+modelInput
+    : (KW_INPUT DOUBLE_RIGHT_ARROW)? KW_TABLE tablePath
+    ;
+
+modelReference
+    : (KW_MODEL DOUBLE_RIGHT_ARROW)? KW_MODEL modelPath
+    ;
+
+modelArguments
+    : (KW_ARGS DOUBLE_RIGHT_ARROW)? KW_DESCRIPTOR columnNameList
+    ;
+
+modelConfig
+    : (KW_CONFIG DOUBLE_RIGHT_ARROW)? KW_MAP LS_BRACKET STRING_LITERAL COMMA STRING_LITERAL (
+        COMMA STRING_LITERAL COMMA STRING_LITERAL
+    )* RS_BRACKET
     ;
 
 atomExpressionTable
@@ -986,6 +1053,10 @@ viewPathCreate
     | identifier DOT identifier (DOT identifier)?
     ;
 
+modelPath
+    : identifier (DOT identifier (DOT identifier)?)?
+    ;
+
 uid
     : identifier (DOT identifier)*
     ;
@@ -1249,6 +1320,7 @@ reservedKeywordsUsedAsFuncName
 nonReservedKeywords
     : KW_ADD
     | KW_AFTER
+    | KW_ARGS
     | KW_ASC
     | KW_CASCADE
     | KW_CATALOG
@@ -1273,6 +1345,7 @@ nonReservedKeywords
     | KW_HOURS
     | KW_IGNORE
     | KW_INCLUDING
+    | KW_INPUT
     | KW_JAR
     | KW_JARS
     | KW_JAVA
@@ -1284,10 +1357,14 @@ nonReservedKeywords
     | KW_MILLENNIUM
     | KW_MILLISECOND
     | KW_MINUTES
+    | KW_ML_PREDICT
+    | KW_MODEL
+    | KW_MODELS
     | KW_MONTHS
     | KW_NANOSECOND
     | KW_NULLS
     | KW_OPTIONS
+    | KW_OUTPUT
     | KW_PAST
     | KW_PLAN
     | KW_PRECEDING

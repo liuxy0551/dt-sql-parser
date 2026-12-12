@@ -11,7 +11,7 @@ options {
 
 // SKIP
 
-WHITE_SPACE       : (' ' | '\t' | '\r' | '\n')                                     -> channel(HIDDEN);
+WHITE_SPACE       : (' ' | '\t' | '\r' | '\n' | '\u00A0')                          -> channel(HIDDEN);
 BRACKETED_COMMENT : '/*' .*? '*/'                                                  -> channel(HIDDEN);
 LINE_COMMENT: (('--' | '#') ~[\r\n]* ('\r'? '\n' | EOF) | '--' ('\r'? '\n' | EOF)) -> channel(HIDDEN);
 
@@ -474,6 +474,7 @@ KW_YEAR                : 'YEAR';
  */
 KW_ADD                 : 'ADD';
 KW_AFTER               : 'AFTER';
+KW_ARGS                : 'ARGS';
 KW_ASC                 : 'ASC';
 KW_CASCADE             : 'CASCADE';
 KW_CATALOG             : 'CATALOG';
@@ -498,6 +499,7 @@ KW_HOP                 : 'HOP';
 KW_HOURS               : 'HOURS';
 KW_IGNORE              : 'IGNORE';
 KW_INCLUDING           : 'INCLUDING';
+KW_INPUT               : 'INPUT';
 KW_JAR                 : 'JAR';
 KW_JARS                : 'JARS';
 KW_JAVA                : 'JAVA';
@@ -509,10 +511,14 @@ KW_MICROSECOND         : 'MICROSECOND';
 KW_MILLENNIUM          : 'MILLENNIUM';
 KW_MILLISECOND         : 'MILLISECOND';
 KW_MINUTES             : 'MINUTES';
+KW_ML_PREDICT          : 'ML_PREDICT';
+KW_MODEL               : 'MODEL';
+KW_MODELS              : 'MODELS';
 KW_MONTHS              : 'MONTHS';
 KW_NANOSECOND          : 'NANOSECOND';
 KW_NULLS               : 'NULLS';
 KW_OPTIONS             : 'OPTIONS';
+KW_OUTPUT              : 'OUTPUT';
 KW_PAST                : 'PAST';
 KW_PLAN                : 'PLAN';
 KW_PRECEDING           : 'PRECEDING';

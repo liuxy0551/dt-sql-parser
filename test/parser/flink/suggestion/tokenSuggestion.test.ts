@@ -35,6 +35,7 @@ describe('Flink SQL Token Suggestion', () => {
         expect(suggestion).toMatchUnorderedArray([
             'CATALOG',
             'FUNCTION',
+            'MODEL',
             'TEMPORARY',
             'VIEW',
             'DATABASE',
@@ -60,6 +61,7 @@ describe('Flink SQL Token Suggestion', () => {
             'CREATE',
             'COLUMNS',
             'TABLES',
+            'MODELS',
             'CURRENT',
             'CATALOGS',
             'DATABASES',
