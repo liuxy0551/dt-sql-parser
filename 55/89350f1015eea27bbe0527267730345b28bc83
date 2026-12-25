@@ -1,0 +1,68 @@
+test/common/suggestion.test.ts
+  s_b369be46f9eb1f::t_ed55f2ecf608a6 57-59,207,215-225,227-229,236
+  s_b369be46f9eb1f::t_873d8ff04e924c 230-235
+  s_b369be46f9eb1f::t_1599414229d2e7 263-265,268-270,304-305
+  s_b369be46f9eb1f::t_309b060d373231 13,26-33,52-56,60,62-76,78-82,258-262,266-267,271-272,296-303,306-310,314,316-322
+  s_b369be46f9eb1f::t_3e560f1766d020 208-214,226,237-257
+  s_b369be46f9eb1f::t_fc9eb607bcb71a 295
+  s_b369be46f9eb1f::t_5891ddb73312d0 61,77,311,315
+  s_b369be46f9eb1f::t_966d0d3eb70230 273-280,312-313
+  s_b369be46f9eb1f::t_1b289ecde5d8ee 281-294
+  s_b369be46f9eb1f::t_147652c80aa3b7 83,323
+src/parser/generic/index.ts
+  s_b369be46f9eb1f::t_472edb9a27ca91 70
+  s_b369be46f9eb1f::t_2e43be797b544c 65-69
+  s_b369be46f9eb1f::t_5ff324bfe257d0 71-75
+src/parser/impala/index.ts
+  s_b369be46f9eb1f::t_176499ed2e4481 129,132,134-135
+src/parser/flink/index.ts
+  s_b369be46f9eb1f::t_5ee40ecea5c9a1 69
+  s_b369be46f9eb1f::t_2e43be797b544c 65-68,70
+  s_b369be46f9eb1f::t_5ff324bfe257d0 72-73
+  s_b369be46f9eb1f::t_71c7e6f449049e 71
+src/parser/mysql/index.ts
+  s_b369be46f9eb1f::t_79833076759c58 61-64,70-71
+  s_b369be46f9eb1f::t_3810212f90696f 65-69
+src/parser/common/basicSQL.ts
+  s_b369be46f9eb1f::t_176499ed2e4481 752-754,756,758-760
+  s_b369be46f9eb1f::t_79833076759c58 696
+  s_b369be46f9eb1f::t_01440cb7707816 27,44,46-59,695,697-698,701-704,708-709,762-763,774
+  s_b369be46f9eb1f::t_1992cbbc822845 723-725,736-737,745-748,775-778
+  s_b369be46f9eb1f::t_5ee40ecea5c9a1 24,91,718-721,732,741
+  s_b369be46f9eb1f::t_31d76b218e93df 705-706,751,757,770,876,881,891
+  s_b369be46f9eb1f::t_b07f8142ad76ff 88-90,92,711-717,722,726-731,733-735,738-740,742-744,749-750,771,882
+  s_b369be46f9eb1f::t_f4e46391745884 87,700,707
+  s_b369be46f9eb1f::t_b0916d0a823a58 755,761,884-890,899
+  s_b369be46f9eb1f::t_af6581c37c89f1 37-43,45,699
+  s_b369be46f9eb1f::t_ee738e758a2e2e 877
+  s_b369be46f9eb1f::t_67964b2244f394 892-898,904-906
+  s_b369be46f9eb1f::t_a77c22bf0938db 710
+  s_b369be46f9eb1f::t_8b9ded7746dc65 901
+src/parser/spark/index.ts
+  s_b369be46f9eb1f::t_5ff324bfe257d0 60-65
+src/parser/postgresql/index.ts
+  s_b369be46f9eb1f::t_efd96bbf85331e 159-160,162-163
+  s_b369be46f9eb1f::t_873d8ff04e924c 164-165
+  s_b369be46f9eb1f::t_176499ed2e4481 166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5589350f1015eea27bbe0527267730345b28bc83",
+  "prompts": {},
+  "humans": {
+    "h_3070dc1062bb3b": {
+      "author": "liuxy0551 <liuxy0551@qq.com>"
+    }
+  },
+  "sessions": {
+    "s_b369be46f9eb1f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2abd2-ba71-7f60-befa-cadca5074eeb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "liuxy0551 <liuxy0551@qq.com>"
+    }
+  }
+}
