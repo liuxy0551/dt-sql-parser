@@ -1,0 +1,38 @@
+test/common/basicSQL.test.ts
+  s_643314fb2d43eb::t_8ad98ea702d9d5 2-3,5,92-128
+  s_643314fb2d43eb::t_f8b0a918359458 129
+src/parser/common/basicSQL.ts
+  s_643314fb2d43eb::t_309475f9d9c56b 319-320
+  s_643314fb2d43eb::t_ec2ee56f8b3e8d 314-318,321-323
+  s_204cf3da072c00::t_72046b8cd161fb 313
+README-zh_CN.md
+  s_643314fb2d43eb::t_1710bced9debe1 63,94-144
+  s_643314fb2d43eb::t_6a92613ca204da 145
+README.md
+  s_643314fb2d43eb::t_1710bced9debe1 66,98-148
+  s_643314fb2d43eb::t_667669703c0e99 149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9b8baefee898b7321be6e9a54ef6b05489cf7b2c",
+  "prompts": {},
+  "sessions": {
+    "s_204cf3da072c00": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27e41-d10f-7062-82bc-824f58e8ba6e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "liuxy0551 <liuxy0551@qq.com>"
+    },
+    "s_643314fb2d43eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2b1bb-2669-73f3-b70c-b11e3e538df2",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "liuxy0551 <liuxy0551@qq.com>"
+    }
+  }
+}
